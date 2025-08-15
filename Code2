@@ -1,0 +1,60 @@
+callback function
+const fs = require('fs');
+const os = require('os');
+const express = require('express');
+const http = require('http');
+
+// Read JSON file
+fs.readFile('data.json', 'utf8', (err, data) => {
+    if (err) {
+        console.error('Error reading file:', err);
+    } else {
+        const jsonData = JSON.parse(data);
+        console.log('JSON file content:', jsonData);
+        console.log('File has been read successfully.');
+    }
+});
+data.json
+{
+  "name": "vedant",
+  "age": 20,
+  "city": "mumbai"
+}
+
+
+append the text
+const fs =require('fs');
+const os =require('os');
+const logFilePath = 'log.txt';
+const newlineContent = `Script ran at: ${new Date().toLocaleString()} ${os.EOL}`;
+
+fs.appendFile(logFilePath, newlineContent, (err) => {
+    if (err) {
+        console.log('Error appending to log file:', err);
+        return;
+    } else {
+        console.log('New line appended to log.txt successfully');
+    }
+});
+
+
+3 routes for express
+const express = require('express'); // Import express
+const app1 = express();
+const port1 = 1000;
+
+app1.get('/Home', (req, res) => {
+    res.send('This is the Home page');
+});
+
+app1.get('/about', (req, res) => {
+    res.send('This is the about page');
+});
+
+app1.get('/contact', (req, res) => {
+    res.send('This is the contact page');
+});
+
+app1.listen(port1, () => {
+    console.log(`Server is running at http://localhost:${port1}`);
+});
